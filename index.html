@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Private page</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Merriweather;src:url(fonts/merriweather.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#FFF3E8;color:#301402;font:16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+form{width:min(360px,100%)}
+h1{margin:0 0 20px;font:700 32px/1.15 Merriweather,Georgia,serif;letter-spacing:-.02em}
+label{display:block;margin-bottom:6px;font-weight:500}
+input,button{width:100%;height:50px;border-radius:12px;font:inherit}
+input{padding:0 14px;border:1.5px solid #30140266;background:#fff;color:inherit}
+button{margin-top:12px;border:0;background:#301402;color:#FFF3E8;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid #301402;outline-offset:3px}
+p{min-height:24px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>This page is private</h1>
+  <label for="p">Password</label>
+  <input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
+  <button id="b">Open</button>
+  <p id="m" role="status"></p>
+</form>
+<script>
+(()=>{
+const SALT='ObGlSy1fwQfFBNlrIADGjQ==',ROUNDS=1000000,STORE='room:'+SALT;
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const realFetch=window.fetch.bind(window);
+
+async function derive(pw){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un64(SALT),iterations:ROUNDS},base,256));
+}
+async function load(id){
+  const r=await realFetch('data/'+id+'.bin');
+  if(!r.ok)throw new Error('network');
+  return new Uint8Array(await r.arrayBuffer());
+}
+const open=(key,id,d)=>crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12),additionalData:enc.encode(id)},key,d.subarray(12));
+
+async function start(raw){
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const head=await load('00');
+  let files;
+  try{files=JSON.parse(dec.decode(await open(key,'00',head)))}catch(e){throw new Error('password')}
+  try{sessionStorage.setItem(STORE,btoa(String.fromCharCode(...raw)))}catch(e){}
+  const blobs={};
+  const blob=p=>blobs[p]||(blobs[p]=(async()=>{const f=files[p];return new Blob([await open(key,f.id,await load(f.id))],{type:f.type})})());
+  const url={};
+  await Promise.all(Object.keys(files).filter(p=>p!=='index.html'&&!p.endsWith('.ttf')).map(async p=>{url[p]=URL.createObjectURL(await blob(p))}));
+  let html=await (await blob('index.html')).text();
+  // Point the page's own file references at the unlocked copies.
+  const swap=(a,b)=>{if(!html.includes(a))throw new Error('missing '+a);html=html.replace(a,()=>b)};
+  for(const p of ['fonts/outfit.woff2','fonts/merriweather.woff2'])swap(`url(${p})`,`url(${url[p]})`);
+  for(const p of ['figma.js','agent-mascot.js'])swap(`<script src="${p}"><\/script>`,`<script src="${url[p]}"><\/script>`);
+  for(const p of ['ocean.jpg','house.png','telescope.png'])swap(`url:'${p}'`,`url:'${url[p]}'`);
+  swap('src="patterns.html"',`src="${url['patterns.html']}"`);
+  swap('<head>','<head><meta name="robots" content="noindex, nofollow">');
+  // Files the page fetches later, such as the full fonts, unlock on demand.
+  window.fetch=async(u,o)=>typeof u==='string'&&files[u]?new Response(await blob(u)):realFetch(u,o);
+  // Stand-in for Claude's download feature, so the page's download buttons work here.
+  window.claude={use:async n=>n!=='downloads'?null:{save:async({filename,data})=>{
+    const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+    a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  }}};
+  document.open();document.write(html);document.close();
+}
+function fail(e){
+  $('b').disabled=false;$('b').textContent='Open';
+  if(e.message==='password'){$('m').textContent='That password is not right. Check it and try again.';$('p').select()}
+  else $('m').textContent='The page could not load. Check your connection and try again.';
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('b').disabled=true;$('b').textContent='Opening…';$('m').textContent='';
+  try{await start(await derive($('p').value.trim()))}catch(err){fail(err)}
+});
+let saved=null;try{saved=sessionStorage.getItem(STORE)}catch(e){}
+if(saved){$('b').disabled=true;$('b').textContent='Opening…';start(un64(saved)).catch(fail)}
+})();
+</script>
+</body>
+</html>
