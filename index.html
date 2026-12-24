@@ -4,37 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Private page</title>
+<title>Decade</title>
 <style>
 @font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Merriweather;src:url(fonts/merriweather.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#FFF3E8;color:#301402;font:16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-form{width:min(360px,100%)}
-h1{margin:0 0 20px;font:700 32px/1.15 Merriweather,Georgia,serif;letter-spacing:-.02em}
-label{display:block;margin-bottom:6px;font-weight:500}
-input,button{width:100%;height:50px;border-radius:12px;font:inherit}
-input{padding:0 14px;border:1.5px solid #30140266;background:#fff;color:inherit}
-button{margin-top:12px;border:0;background:#301402;color:#FFF3E8;font-weight:600;cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:2px solid #301402;outline-offset:3px}
-p{min-height:24px;margin:12px 0 0}
+:root{--h:50dvh;--w:min(92vw,175dvh);--a:clamp(230px,21vw,300px);--drop:calc(.4*var(--a))}
+body{margin:0;position:relative;min-height:max(100dvh,560px);overflow-x:hidden;background:#FBD3B8;color:#FFF3E8;font:16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{margin:0}
+.word{position:absolute;left:50%;top:calc(var(--h) - .19*var(--w));width:var(--w);transform:translateX(-50%)}
+.hill{position:absolute;left:0;top:calc(var(--h) - 2.7vw);width:100%;height:9vw}
+.ground{position:absolute;left:0;right:0;bottom:0;top:calc(var(--h) + 6.2vw);background:#301402}
+agent-mascot{position:absolute;left:50%;top:calc(var(--h) + var(--drop) - .775*var(--a));width:var(--a);transform:translateX(-50%)}
+form{position:absolute;left:50%;top:calc(var(--h) + var(--drop) + 32px);width:min(400px,100% - 40px);transform:translateX(-50%)}
+.field{position:relative}
+input{width:100%;height:60px;padding:0 64px 0 22px;border:0;border-radius:18px;background:#fff;color:#301402;font:500 18px/1 Outfit,system-ui,sans-serif;caret-color:#F29B6F}
+input:not(:placeholder-shown){font-size:28px;letter-spacing:.1em}
+input::placeholder{color:#7A6557;opacity:1}
+button{position:absolute;right:6px;top:6px;width:48px;height:48px;border:0;border-radius:13px;background:#F29B6F;color:#301402;display:grid;place-items:center;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #F29B6F;outline-offset:3px}
+p{min-height:24px;margin:14px 0 0;text-align:center}
+@media(max-width:640px){:root{--h:36dvh;--a:230px;--drop:132px}.hill{height:14vw;top:calc(var(--h) - 4.2vw)}.ground{top:calc(var(--h) + 9.6vw)}}
 </style>
 </head>
 <body>
+<h1><svg class="word" viewBox="46.5 24 568.5 133" role="img" aria-label="Decade"><path fill="#fff" d="M46.5848 155V148.803C60.0111 147.77 63.2817 144.156 63.2817 129.352V60.1549C63.2817 45.0072 59.6669 41.7367 46.5848 40.7039V34.5071H100.29C142.979 34.5071 166.733 57.2286 166.733 94.7536C166.733 132.278 144.012 155 100.979 155H46.5848ZM95.1262 146.566H100.807C128.348 146.566 142.118 127.803 142.118 94.7536C142.118 61.1877 128.348 42.9416 98.0525 42.9416H85.4868V136.754C85.4868 142.606 87.8966 146.566 95.1262 146.566ZM226.478 138.647C237.667 138.647 244.38 134.688 248.855 127.803L254.192 130.557C250.921 143.123 240.077 157.066 219.421 157.066C195.15 157.066 180.002 138.992 180.002 114.032C180.002 87.0076 194.462 67.2123 219.421 67.2123C240.765 67.2123 254.192 81.4993 254.192 105.942H197.56C198.937 127.115 209.781 138.647 226.478 138.647ZM215.806 75.1304C204.617 75.1304 198.076 83.3928 197.388 98.3683H231.126C231.126 84.5977 227.167 75.1304 215.806 75.1304ZM305.623 157.066C281.869 157.066 265.86 139.508 265.86 113.86C265.86 88.9011 281.697 67.2123 309.926 67.2123C319.566 67.2123 327.312 68.5894 336.09 72.7206V97.3356H329.205C326.107 84.942 319.049 78.401 306.484 78.401C291.508 78.401 283.418 88.9011 283.418 105.426C283.418 125.565 295.123 138.647 313.541 138.647C324.385 138.647 330.754 134 334.541 127.459L339.705 130.041C336.263 144.672 325.246 157.066 305.623 157.066ZM430.62 139.508L434.579 142.262C431.308 152.246 423.734 156.893 415.128 156.893C406.005 156.893 399.636 151.902 398.431 141.229H397.226C394.644 150.352 385.865 157.066 373.644 157.066C359.701 157.066 349.545 149.664 349.545 134.86C349.545 120.918 360.045 111.967 381.217 107.836L397.57 104.565V99.9175C397.57 88.0404 391.718 81.3272 379.324 81.3272C368.307 81.3272 361.25 86.3191 357.463 94.9257L351.783 92.688C354.881 79.2616 365.553 67.2123 386.381 67.2123C406.693 67.2123 418.054 78.5731 418.054 100.95V135.205C418.054 140.369 420.119 143.467 424.251 143.467C427.177 143.467 429.242 141.918 430.62 139.508ZM383.972 145.188C390.34 145.188 394.988 141.574 397.57 134.344V111.278L389.652 112.827C378.119 115.237 371.062 120.746 371.062 131.074C371.062 139.68 375.881 145.188 383.972 145.188ZM533.537 148.975V155H501.693V148.803C501.693 145.016 502.209 139.852 504.103 134.516L503.07 134C498.422 148.287 489.127 157.066 474.324 157.066C454.012 157.066 440.414 140.541 440.414 116.614C440.414 85.8027 461.07 67.2123 486.373 67.2123C492.053 67.2123 496.701 68.4173 500.316 70.3107V46.2121C500.316 39.8432 497.562 37.2612 491.537 37.2612C489.127 37.2612 486.029 37.7776 482.414 38.294V32.7858L514.775 24.1792H520.8V138.475C520.8 146.049 524.242 148.287 533.537 148.975ZM500.316 132.623V79.9501C497.39 76.6796 492.914 74.9583 486.889 74.9583C472.43 74.9583 462.102 86.6633 462.102 109.385C462.102 129.008 470.365 141.574 483.963 141.574C491.709 141.574 497.217 137.787 500.316 132.623ZM587.224 138.647C598.413 138.647 605.126 134.688 609.601 127.803L614.937 130.557C611.667 143.123 600.822 157.066 580.167 157.066C555.896 157.066 540.748 138.992 540.748 114.032C540.748 87.0076 555.207 67.2123 580.167 67.2123C601.511 67.2123 614.937 81.4993 614.937 105.942H558.306C559.683 127.115 570.527 138.647 587.224 138.647ZM576.552 75.1304C565.363 75.1304 558.822 83.3928 558.134 98.3683H591.872C591.872 84.5977 587.912 75.1304 576.552 75.1304Z"/></svg></h1>
+<svg class="hill" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#301402" d="M0 13C30 9 55 4 100 2V20H0Z"/></svg>
+<div class="ground"></div>
+<agent-mascot id="a" state="idle"></agent-mascot>
 <form id="f">
-  <h1>This page is private</h1>
-  <label for="p">Password</label>
-  <input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
-  <button id="b">Open</button>
+  <div class="field">
+    <input id="p" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
+    <button id="b" aria-label="Open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </div>
   <p id="m" role="status"></p>
 </form>
+<script src="agent-mascot.js"></script>
 <script>
 (()=>{
-const SALT='ObGlSy1fwQfFBNlrIADGjQ==',ROUNDS=1000000,STORE='room:'+SALT;
+const SALT='ZwEM9sm0RzfTaW4eBd0Lkw==',ROUNDS=1000000,STORE='room:'+SALT;
 const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const realFetch=window.fetch.bind(window);
+
+// The agent's eyes follow the text cursor while the password field is in use.
+const agent=$('a'),input=$('p'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const goal={x:0,y:0,w:0},now={x:0,y:0,w:0},pen=document.createElement('canvas').getContext('2d');
+const lim=v=>Math.max(-1,Math.min(1,v)),mixed=(a,b,u)=>a+(b-a)*u;
+let then=performance.now();
+const drawAgent=agent._draw.bind(agent);
+agent._draw=o=>{
+  const busy=agent._state.group!=='working';
+  const t=performance.now(),step=1-Math.exp((then-t)/90);then=t;
+  for(const k in now)now[k]=still.matches?goal[k]:mixed(now[k],k==='w'&&busy?0:goal[k],step);
+  const u=now.w,x=now.x*8,y=now.y*6.5;
+  drawAgent({...o,ex:mixed(o.ex,x,u),ey:mixed(o.ey,y,u),bl:o.bl+u*now.x*-1.5,br:o.br+u*now.x*1.5,r:o.r+u*now.x*3});
+  agent._el.face.style.translate=`${u*now.x*5}px ${u*now.y*4}px`;
+};
+function watch(){
+  const on=document.activeElement===input;
+  goal.w=on?1:0;
+  if(on){
+    const s=getComputedStyle(input),r=input.getBoundingClientRect(),a=agent.getBoundingClientRect();
+    pen.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const room=r.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
+    const n=input.selectionEnd||0,typed=Math.min(room,pen.measureText('\u2022'.repeat(n)).width+n*(parseFloat(s.letterSpacing)||0));
+    goal.x=lim((r.left+parseFloat(s.paddingLeft)+typed-(a.left+a.width/2))/(r.width*.42));
+    goal.y=1;
+  }
+  if(still.matches)agent._draw(agent._pose);
+}
+for(const e of ['input','focus','blur','keyup','click'])input.addEventListener(e,()=>requestAnimationFrame(watch));
+addEventListener('resize',watch);watch();
 
 async function derive(pw){
   const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
@@ -72,19 +114,25 @@ async function start(raw){
     const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
     a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   }}};
-  document.open();document.write(html);document.close();
+  return ()=>{document.open();document.write(html);document.close()};
 }
+const wait=on=>{$('b').disabled=on;input.readOnly=on};
 function fail(e){
-  $('b').disabled=false;$('b').textContent='Open';
-  if(e.message==='password'){$('m').textContent='That password is not right. Check it and try again.';$('p').select()}
+  wait(false);
+  if(e.message==='password'){agent.play('oops');$('m').textContent='That password is not right. Try again.';input.select()}
   else $('m').textContent='The page could not load. Check your connection and try again.';
 }
 $('f').addEventListener('submit',async e=>{
-  e.preventDefault();$('b').disabled=true;$('b').textContent='Opening…';$('m').textContent='';
-  try{await start(await derive($('p').value.trim()))}catch(err){fail(err)}
+  e.preventDefault();if($('b').disabled)return;
+  wait(true);$('m').textContent='';
+  try{
+    const show=await start(await derive(input.value.trim()));
+    if(!still.matches){agent.play('got-it');await new Promise(r=>setTimeout(r,1100))}
+    show();
+  }catch(err){fail(err)}
 });
 let saved=null;try{saved=sessionStorage.getItem(STORE)}catch(e){}
-if(saved){$('b').disabled=true;$('b').textContent='Opening…';start(un64(saved)).catch(fail)}
+if(saved){wait(true);start(un64(saved)).then(show=>show()).catch(()=>{try{sessionStorage.removeItem(STORE)}catch(e){}wait(false)})}
 })();
 </script>
 </body>
