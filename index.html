@@ -43,12 +43,12 @@ p{min-height:24px;margin:14px 0 0;text-align:center}
 <script src="agent-mascot.js"></script>
 <script>
 (()=>{
-const SALT='skDn/gpZ8FkCl3nS/P7LIA==',ROUNDS=1000000,STORE='room:'+SALT;
+const SALT='fzXZ8KSSQEpr2EN/j5DO4w==',ROUNDS=1000000,STORE='room:'+SALT;
 const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
 const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const realFetch=window.fetch.bind(window);
 
-// The agent's eyes follow the text cursor while the password field is in use.
+// The agent's eyes follow the mouse, then the text cursor once there is a password being typed.
 const agent=$('a'),input=$('p'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const goal={x:0,y:0,w:0},now={x:0,y:0,w:0},pen=document.createElement('canvas').getContext('2d');
 const lim=v=>Math.max(-1,Math.min(1,v)),mixed=(a,b,u)=>a+(b-a)*u;
@@ -62,10 +62,16 @@ agent._draw=o=>{
   drawAgent({...o,ex:mixed(o.ex,x,u),ey:mixed(o.ey,y,u),bl:o.bl+u*now.x*-1.5,br:o.br+u*now.x*1.5,r:o.r+u*now.x*3});
   agent._el.face.style.translate=`${u*now.x*5}px ${u*now.y*4}px`;
 };
+let mouse=null;const touch=matchMedia('(hover:none)');
 function watch(){
-  const on=document.activeElement===input;
-  goal.w=on?1:0;
-  if(on){
+  const typing=document.activeElement===input&&(input.value||touch.matches);
+  goal.w=typing||mouse?1:0;
+  if(!typing&&mouse){
+    const a=agent.getBoundingClientRect();
+    goal.x=lim((mouse.x-(a.left+a.width/2))/(innerWidth*.3));
+    goal.y=lim((mouse.y-(a.top+a.height*.47))/(innerHeight*.3));
+  }
+  if(typing){
     const s=getComputedStyle(input),r=input.getBoundingClientRect(),a=agent.getBoundingClientRect();
     pen.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
     const room=r.width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
@@ -76,6 +82,8 @@ function watch(){
   if(still.matches)agent._draw(agent._pose);
 }
 for(const e of ['input','focus','blur','keyup','click'])input.addEventListener(e,()=>requestAnimationFrame(watch));
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse={x:e.clientX,y:e.clientY};watch()}});
+document.documentElement.addEventListener('pointerleave',()=>{mouse=null;watch()});
 addEventListener('resize',watch);watch();
 
 // Show or hide the password without losing the cursor.
